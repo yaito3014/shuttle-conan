@@ -1,0 +1,17 @@
+{
+  "schema_version": 2,
+  "backends": {"conan": {"host_profile": "default", "build_profile": "default"}},
+  "dependencies": {
+    "widget": {
+      "id": "custom-widget",
+      "candidates": [
+        {"kind": "backend", "backend": "conan", "version": "1.0", "request": {"reference": "widget/1.0"}}
+      ]
+    },
+    "peer": {
+      "candidates": [
+        {"kind": "backend", "backend": "conan", "request": {"reference": "peer/1.0"}}
+      ]
+    }
+  }
+}
