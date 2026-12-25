@@ -1,0 +1,34 @@
+name: Integration
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cmake: ["cmake==3.24.0", "cmake"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: yaito3014/shuttle
+          ref: v0.6.3
+          path: shuttle
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v6
+      - name: Install tools
+        run: |
+          uv venv "$RUNNER_TEMP/tools"
+          uv pip install --python "$RUNNER_TEMP/tools/bin/python" "conan==2.36.0" "${{ matrix.cmake }}" ninja
+          echo "$RUNNER_TEMP/tools/bin" >> "$GITHUB_PATH"
+      - run: cmake -S . -B build -G Ninja -DSHUTTLE_ROOT="$PWD/shuttle"
+      - run: ctest --test-dir build --no-tests=error --output-on-failure
