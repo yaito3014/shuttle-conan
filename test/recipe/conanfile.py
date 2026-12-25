@@ -8,6 +8,12 @@ class Fixture(ConanFile):
     version = "1.0"
     package_type = "header-library"
 
+    def build_requirements(self) -> None:
+        if self.name == "widget":
+            self.tool_requires("fixture-tool/1.0")
+        elif self.name == "peer":
+            self.tool_requires("fixture-tool/2.0")
+
     def requirements(self) -> None:
         if self.name == "widget":
             self.requires("detail/1.0", transitive_headers=True)
