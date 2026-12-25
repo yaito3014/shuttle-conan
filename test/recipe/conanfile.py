@@ -7,6 +7,7 @@ from conan.tools.files import save
 class Fixture(ConanFile):
     version = "1.0"
     package_type = "header-library"
+    python_requires = "fixture-shared/1.0"
 
     def build_requirements(self) -> None:
         if self.name == "widget":

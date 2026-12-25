@@ -86,10 +86,11 @@ uses `--no-remote --build=never` and requires cached packages. Read-only
 cache mode is unsupported because Conan can update cache metadata.
 
 Shuttle fingerprints the resolved recipe revisions, package IDs and host
-settings, including transitive packages. A binary revision may only exist
-after the first build, so the lock does not pin binary contents. The
-plugin ignores ambient `conan.lock` files and checks the graph returned by
-installation against the planned graph.
+settings, including transitive packages and private build tools. Each
+package's fingerprint includes its resolved `python_requires` revisions.
+A binary revision may only exist after the first build, so the lock does
+not pin binary contents. The plugin ignores ambient `conan.lock` files
+and checks the graph returned by installation against the planned graph.
 
 ## Run the integration test
 
