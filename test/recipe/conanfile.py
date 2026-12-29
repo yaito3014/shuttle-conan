@@ -10,7 +10,7 @@ class Fixture(ConanFile):
     python_requires = "fixture-shared/1.0"
 
     def build_requirements(self) -> None:
-        if self.name == "widget":
+        if self.name in ("detail", "widget"):
             self.tool_requires("fixture-tool/1.0")
         elif self.name == "peer":
             self.tool_requires("fixture-tool/2.0")
