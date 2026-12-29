@@ -6,7 +6,7 @@ use ordinary CMake `find_package()` and `target_link_libraries()` calls.
 
 ## Try it with fmt
 
-Use CMake 3.24 or newer, Shuttle v0.6.3, Conan 2 (tested with 2.36.0),
+Use CMake 3.24 or newer, Shuttle v0.6.4, Conan 2 (tested with 2.36.0),
 a C++ compiler and a single-config generator such as Ninja. Put `shuttle`
 and `conan` on PATH. If you have no Conan profile yet, run
 `conan profile detect` and check that the compiler and ABI match your build.
