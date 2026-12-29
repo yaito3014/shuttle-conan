@@ -67,6 +67,47 @@ The plugin passes `CMAKE_BUILD_TYPE` to the host profile. Keep that setting
 and the profiles consistent across commands. Use a separate build tree for
 each configuration.
 
+## Use a conanfile
+
+If your project already has a `conanfile.txt` or `conanfile.py`, name it in
+the backend settings. A relative path starts at the file that declares the
+setting and needs Shuttle v0.6.6.
+
+```json
+{
+  "schema_version": 2,
+  "backends": {"conan": {"conanfile": "conanfile.txt"}},
+  "dependencies": {
+    "fmt": {
+      "candidates": [
+        {"kind": "backend", "backend": "conan", "request": {"package": "fmt"}}
+      ]
+    }
+  }
+}
+```
+
+The conanfile then selects packages, versions and options, including version
+ranges and overrides. The workspace maps CMake package names to those
+packages. Requests name a `package` instead of a `reference`.
+
+- Add every requested package to the conanfile. The backend installs the
+  whole graph, including tool and test requirements, but only packages mapped
+  in the workspace are available through `find_package()`. Tools are not
+  added to the build's `PATH`.
+- A `conan.lock` beside the conanfile applies, and must cover every
+  requirement.
+- The backend reads the dependency graph and installs it without the
+  conanfile. It ignores `generate()`, `[generators]` and `[layout]`, so CMake
+  names changed in `generate()` do not apply. Other code in a `conanfile.py`
+  runs while Conan resolves the graph.
+- Changes to the conanfile or `conan.lock` reconfigure the build. Configure
+  again after adding a `conan.lock` or changing another file that a
+  `conanfile.py` reads.
+- The backend keeps the resolved Conan lockfile in `SHUTTLE_CACHE_DIR`.
+  Without that setting, script commands such as `shuttle lock` use
+  `_shuttle/cache` in the current directory.
+
 ## Lock and prefetch
 
 Run these optional commands from the workspace root. Script commands need
@@ -90,11 +131,12 @@ settings, including transitive packages and private build tools. Each
 package's fingerprint includes its resolved `python_requires` revisions.
 A binary revision may only exist after the first build, so the lock does
 not pin binary contents. The plugin ignores ambient `conan.lock` files
-and checks the graph returned by installation against the planned graph.
+unless the workspace uses a [conanfile](#use-a-conanfile), and checks the
+graph returned by installation against the planned graph.
 
 ## Run the integration test
 
-Point `SHUTTLE_ROOT` at a Shuttle checkout or its installed
+Point `SHUTTLE_ROOT` at a Shuttle v0.6.6 checkout or its installed
 `share/Shuttle` directory. The test uses an isolated Conan home, disables
 remotes and exports local recipes. It requires Ninja.
 

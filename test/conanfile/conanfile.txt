@@ -1,0 +1,21 @@
+[requires]
+widget/[>=1.0 <2]
+detail/1.0
+peer/1.0
+
+[test_requires]
+check/1.0
+
+[tool_requires]
+fixture-tool/2.0
+
+[options]
+widget/*:doubled=True
+widget/*:note=a b;c
+
+[generators]
+CMakeDeps
+CMakeToolchain
+
+[layout]
+cmake_layout
