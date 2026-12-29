@@ -1,0 +1,11 @@
+cmake_minimum_required(VERSION 3.24)
+project(Consumer LANGUAGES CXX)
+
+message(STATUS "Configured the conanfile consumer")
+find_package(widget 1.0 EXACT CONFIG REQUIRED)
+find_package(peer CONFIG QUIET)
+if(peer_FOUND)
+  message(FATAL_ERROR "Provided a package that the workspace does not map")
+endif()
+add_executable(consumer main.cpp)
+target_link_libraries(consumer PRIVATE widget::widget)

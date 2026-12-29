@@ -1,0 +1,11 @@
+function(run)
+  execute_process(COMMAND ${ARGV} COMMAND_ERROR_IS_FATAL ANY)
+endfunction()
+
+function(expect_error reason)
+  execute_process(COMMAND ${ARGN} RESULT_VARIABLE result ERROR_VARIABLE error OUTPUT_QUIET)
+  string(REGEX REPLACE "[ \r\n\t]+" " " error "${error}")
+  if(result STREQUAL "0" OR NOT error MATCHES "${reason}")
+    message(FATAL_ERROR "Expected '${reason}', got ${result}: ${error}")
+  endif()
+endfunction()

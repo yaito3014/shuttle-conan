@@ -1,0 +1,10 @@
+{
+  "schema_version": 2,
+  "backends": {"conan": {"conanfile": "conanfile.txt"}},
+  "dependencies": {
+    "widget": {
+      "id": "custom-widget",
+      "candidates": [{"kind": "backend", "backend": "conan", "version": "1.0", "request": {"package": "widget"}}]
+    }
+  }
+}

@@ -21,7 +21,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: yaito3014/shuttle
-          ref: v0.6.4
+          ref: v0.6.6
           path: shuttle
           persist-credentials: false
       - uses: astral-sh/setup-uv@v6
